@@ -1,0 +1,72 @@
+.page-head .list-filter {
+  width: 260px;
+}
+
+.list-panel {
+  padding: 8px 12px;
+}
+
+.list-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 2.2fr) minmax(100px, 1fr) 110px minmax(120px, 1.6fr) 120px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px;
+  border-radius: 10px;
+}
+
+.list-row + .list-row {
+  border-top: 1px solid var(--line);
+}
+
+.list-row:not(.list-header):hover {
+  background: var(--surface-2);
+}
+
+.list-header {
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.list-row .right {
+  justify-self: end;
+}
+
+.list-link {
+  text-decoration: none;
+}
+
+.list-link:hover strong {
+  text-decoration: underline;
+}
+
+.list-price {
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.spark {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.list-row .btn {
+  justify-self: end;
+}
+
+@media (max-width: 760px) {
+  .page-head .list-filter {
+    width: 100%;
+  }
+  .list-row {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: 10px;
+  }
+  .hide-sm {
+    display: none;
+  }
+}

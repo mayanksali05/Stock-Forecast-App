@@ -1,0 +1,134 @@
+/* Design tokens. Light is the default; body.dark-mode swaps the palette. */
+:root {
+  --bg: #f3f6fa;           /* glacier */
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --ink: #1b2a41;          /* alpine navy, matches the logo */
+  --ink-2: #44546c;
+  --muted: #74849b;
+  --line: #e1e7ef;
+  --line-strong: #cbd4e0;
+
+  --accent: #e59f2b;       /* summit amber: active page, focus, forecast */
+  --accent-soft: #fdf3e2;
+  --up: #0e8a5f;
+  --up-bg: #e5f4ed;
+  --down: #c93c3c;
+  --down-bg: #fbeaea;
+
+  --chart-line: #2c4a7a;
+  --chart-fill: rgba(44, 74, 122, 0.12);
+  --chart-grid: #e8edf3;
+  --volume: rgba(116, 132, 155, 0.35);
+
+  --radius-panel: 14px;
+  --radius-control: 8px;
+  --font: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  color-scheme: light;
+}
+
+body.dark-mode {
+  --bg: #0d1524;           /* night sky over the range */
+  --surface: #142036;
+  --surface-2: #18263f;
+  --ink: #e7edf6;
+  --ink-2: #b6c3d6;
+  --muted: #8395ae;
+  --line: #24344f;
+  --line-strong: #31446a;
+
+  --accent-soft: rgba(229, 159, 43, 0.14);
+  --up: #3fc28e;
+  --up-bg: rgba(63, 194, 142, 0.13);
+  --down: #f07474;
+  --down-bg: rgba(240, 116, 116, 0.13);
+
+  --chart-line: #8fb3f0;
+  --chart-fill: rgba(143, 179, 240, 0.16);
+  --chart-grid: #22314b;
+  --volume: rgba(131, 149, 174, 0.35);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Prices: the wide cut of Archivo with fixed-width digits so columns line up. */
+.figure {
+  font-stretch: 118%;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

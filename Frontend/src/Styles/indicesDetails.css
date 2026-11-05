@@ -1,0 +1,19 @@
+.index-hero {
+  grid-template-areas:
+    "id price"
+    "ranges ranges";
+}
+
+.index-desc {
+  margin-top: 8px;
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .index-hero {
+    grid-template-areas: "id" "price" "ranges";
+  }
+}

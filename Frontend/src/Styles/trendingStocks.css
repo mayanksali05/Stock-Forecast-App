@@ -1,0 +1,55 @@
+.strip-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.trend-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(230px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.trend-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  scroll-snap-align: start;
+}
+
+.trend-link {
+  text-decoration: none;
+}
+
+.trend-link:hover strong {
+  text-decoration: underline;
+}
+
+.trend-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+
+.trend-price .figure {
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+.trend-card .btn {
+  margin-top: auto;
+}
+
+.trend-card .btn {
+  width: 100%;
+}

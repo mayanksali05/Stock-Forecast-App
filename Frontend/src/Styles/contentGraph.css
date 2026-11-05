@@ -1,0 +1,73 @@
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.intraday-chart {
+  min-height: 320px;
+}
+
+.watchlist {
+  display: flex;
+  flex-direction: column;
+  max-height: 440px;
+}
+
+.watch-rows {
+  list-style: none;
+  overflow-y: auto;
+  margin: 0 -8px;
+}
+
+.watch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  border-radius: 10px;
+}
+
+.watch-row + .watch-row {
+  border-top: 1px solid var(--line);
+}
+
+.watch-row:hover {
+  background: var(--surface-2);
+}
+
+.watch-row .name-block {
+  text-decoration: none;
+}
+
+.watch-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.watch-remove {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.watch-remove:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+
+@media (max-width: 1100px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+}

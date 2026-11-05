@@ -1,0 +1,158 @@
+/* Shared by the stock page and the index page. */
+.stock-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "id price"
+    "ranges watch";
+  gap: 24px 32px;
+  padding: 24px;
+}
+
+.stock-id {
+  grid-area: id;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.stock-id h1 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.chip svg {
+  font-size: 0.7rem;
+}
+
+/* The memorable element: the price, in wide Archivo */
+.stock-price {
+  grid-area: price;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+
+.stock-price-value {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.stock-price-change {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 550;
+}
+
+.stock-asof {
+  font-size: 0.8rem;
+}
+
+.stock-ranges {
+  grid-area: ranges;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 640px;
+}
+
+.hero-watch {
+  grid-area: watch;
+  align-self: end;
+  justify-self: end;
+}
+
+.chart-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.chart-controls .seg {
+  min-width: 0;
+}
+
+.line-graph {
+  min-height: 380px;
+}
+
+.about-text {
+  max-width: 78ch;
+  color: var(--ink-2);
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.about-text.open {
+  display: block;
+}
+
+.link-btn {
+  margin-top: 8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.data-table tbody th {
+  text-align: left;
+  font-weight: 550;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .stock-hero {
+    grid-template-columns: 1fr;
+    grid-template-areas: "id" "price" "ranges" "watch";
+  }
+  .stock-price {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .stock-ranges {
+    grid-template-columns: 1fr;
+  }
+  .hero-watch {
+    justify-self: stretch;
+  }
+}
